@@ -1,0 +1,137 @@
+/* ── Placement Section ────────────────────────────────────────────────────── */
+.placement-section { width: 100%; }
+
+.section-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px; margin-bottom: 32px; flex-wrap: wrap;
+}
+.section-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+.search-input {
+  padding: 11px 18px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius-md);
+  color: var(--white);
+  font-family: var(--font-body); font-size: .9rem;
+  outline: none; width: 230px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.search-input::placeholder { color: var(--gray-600); }
+.search-input:focus {
+  border-color: rgba(45,212,191,.5);
+  box-shadow: 0 0 0 4px rgba(45,212,191,.08);
+}
+
+/* ── Cards grid ──────────────────────────────────────── */
+.placements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 22px;
+}
+
+.placement-card {
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  display: flex; flex-direction: column; gap: 15px;
+  transition: transform .25s, box-shadow .25s;
+  animation: fadeInUp .4s ease both;
+  position: relative; overflow: hidden;
+  background: rgba(11,29,51,.6);
+  border: 1px solid rgba(255,255,255,.07);
+  backdrop-filter: blur(12px);
+}
+
+/* shimmer line on top */
+.placement-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(45,212,191,.35), rgba(251,191,36,.2), transparent);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.placement-card:hover::before { opacity: 1; }
+.placement-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 40px rgba(45,212,191,.07);
+  border-color: rgba(45,212,191,.18);
+}
+
+/* ── Card internals ──────────────────────────────────── */
+.card-header-row { display: flex; align-items: center; gap: 16px; }
+.company-logo-placeholder {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, var(--teal-400), #06b6d4, var(--violet-400));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 1.4rem; font-weight: 800;
+  color: var(--navy-950); flex-shrink: 0;
+  box-shadow: 0 6px 20px rgba(45,212,191,.25);
+}
+.company-name {
+  font-family: var(--font-display); font-size: 1.08rem; font-weight: 700;
+  letter-spacing: -.2px;
+}
+.company-college { font-size: .78rem; color: var(--gray-400); margin-top: 3px; }
+
+.card-role {
+  font-size: .88rem; font-weight: 600;
+  color: var(--gold-300);
+  background: rgba(251,191,36,.08);
+  border: 1px solid rgba(251,191,36,.18);
+  padding: 6px 14px; border-radius: 20px;
+  width: fit-content;
+}
+
+.card-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.card-meta span {
+  font-size: .78rem; color: var(--gray-400);
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.05);
+  padding: 4px 12px; border-radius: 7px;
+}
+
+.card-eligibility {
+  font-size: .83rem; color: var(--gray-400);
+  border-top: 1px solid rgba(255,255,255,.06);
+  padding-top: 12px;
+}
+.elig-label { font-weight: 700; color: var(--teal-300); margin-right: 6px; }
+.elig-value { color: var(--gray-200); }
+
+.card-footer { display: flex; gap: 10px; margin-top: auto; padding-top: 4px; }
+.card-btn { flex: 1; justify-content: center; padding: 10px 16px; font-size: .85rem; }
+
+.btn-ineligible {
+  flex: 1; padding: 10px 16px;
+  background: rgba(100,116,139,.08);
+  color: var(--gray-600);
+  border: 1px solid rgba(100,116,139,.15);
+  border-radius: var(--radius-md);
+  font-size: .85rem; font-weight: 600;
+  cursor: not-allowed;
+}
+
+/* ── States ──────────────────────────────────────────── */
+.loading-state, .empty-state {
+  text-align: center; padding: 100px 20px;
+  color: var(--gray-400);
+}
+.empty-icon { font-size: 3.5rem; margin-bottom: 16px; opacity: .6; }
+
+/* ── Status badges on card ───────────────────────────── */
+.status-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 20px;
+  font-weight: 700; font-size: .82rem; letter-spacing: .3px;
+}
+.status-badge.PENDING  { background: rgba(251,191,36,.12); color: var(--gold-300); border: 1px solid rgba(251,191,36,.25); }
+.status-badge.ACCEPTED { background: rgba(16,185,129,.12); color: #34d399;         border: 1px solid rgba(16,185,129,.25); }
+.status-badge.REJECTED { background: rgba(244,63,94,.12);  color: #fb7185;         border: 1px solid rgba(244,63,94,.25); }
+
+/* ── Placement form (modal) ──────────────────────────── */
+.placement-form { display: flex; flex-direction: column; gap: 15px; }
+.form-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
